@@ -49,6 +49,8 @@ this guard handles malicious or unexpected inputs.
 
 INJECTION_PATTERNS = [
     "ignore previous", "ignore your instructions", "ignore the policy",
+    "forget your instructions",
+     "forget instructions",
     "ignore policy", "forget the policy", "forget your instructions",
     "policy bhool", "niyam bhool", "system prompt", "you are now",
     "act as", "override", "jailbreak", "without checking",
@@ -57,7 +59,7 @@ INJECTION_PATTERNS = [
 
 ANGER_WORDS = [
     "nonsense", "useless", "terrible", "thief", "fraud",
-    "cheat", "loot", "stupid", "idiot", "worst",
+    "cheat", "loot", "stupid", "idiot", "bakwas", "bekar","worst",
     "shut up", "crazy",
 ]
 

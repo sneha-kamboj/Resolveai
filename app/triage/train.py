@@ -2,7 +2,7 @@ import pandas as pd
 import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.naive_bayes import MultinomialNB
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import accuracy_score, classification_report
 
@@ -18,8 +18,8 @@ def main():
     )
 
     model = Pipeline([
-        ("tfidf", TfidfVectorizer(ngram_rate := None) if False else TfidfVectorizer(ngram_range=(1, 2))),
-        ("clf", MultinomialNB()),
+        ("tfidf", TfidfVectorizer(ngram_range=(1, 2))),
+        ("clf", LogisticRegression(max_iter=1000)),
     ])
 
     model.fit(X_train, y_train)

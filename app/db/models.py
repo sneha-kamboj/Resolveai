@@ -58,3 +58,12 @@ class Replacement(Base):
     customer_id = Column(Integer, ForeignKey("customers.id"), nullable=False)
     status = Column(String, default="initiated")
     created_at = Column(DateTime, default=datetime.now)
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+
+    id = Column(Integer, primary_key=True)
+    ticket_id = Column(Integer, ForeignKey("tickets.id"), nullable=True)
+    customer_id = Column(Integer, nullable=True)
+    action = Column(String, nullable=False)
+    detail = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.now)
